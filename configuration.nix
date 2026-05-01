@@ -36,6 +36,7 @@ let
     evtest
     lact
     yazi
+    kdePackages.dolphin
     zathura
     zotero
     localsend
@@ -53,6 +54,7 @@ let
     obs-studio
     prismlauncher
     ungoogled-chromium
+    nemo
   ]);
 in
 {
@@ -237,6 +239,7 @@ in
     ++ lib.optionals (conftype == "E")
     [
     "org.equicord.equibop"
+    "sh.ppy.osu"
     ];
   };
   
