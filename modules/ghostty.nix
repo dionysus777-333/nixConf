@@ -8,6 +8,7 @@
       # gtk-tabs-location = "hidden";
       # Ensure it stays hidden when you maximize/tile
       # gtk-titlebar-hide-when-maximized = true;
+      shell-integration-features = "sudo,cursor,ssh-env,ssh-terminfo";
     };
   };
 }
