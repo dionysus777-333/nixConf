@@ -59,7 +59,20 @@ let
 in
 {
   imports = [ ./hardware-configuration.nix ];
-
+  services.keyd = {
+  enable = true;
+  keyboards = {
+    default = {
+      ids = [ "*" ];
+      settings = {
+        main = {
+          capslock = "leftmeta";
+          leftmeta = "capslock";
+        };
+      };
+    };
+  };
+};
 
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
