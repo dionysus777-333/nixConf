@@ -41,6 +41,8 @@ let
     zotero
     localsend
     qdirstat
+    piper
+    libratbag
   ]);
   extra = minimal ++ (with pkgs; 
   [
@@ -60,19 +62,19 @@ in
 {
   imports = [ ./hardware-configuration.nix ];
   services.keyd = {
-  enable = true;
-  keyboards = {
-    default = {
-      ids = [ "*" ];
-      settings = {
-        main = {
-          capslock = "leftmeta";
-          leftmeta = "capslock";
+    enable = true;
+    keyboards = {
+      default = {
+        ids = [ "*" ];
+        settings = {
+          main = {
+            capslock = "leftmeta";
+            leftmeta = "capslock";
+          };
         };
       };
     };
   };
-};
 
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
@@ -82,6 +84,7 @@ in
   boot.initrd.systemd.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  services.ratbagd.enable = true;
 
   # Plymouth
   boot.plymouth = {
@@ -138,11 +141,11 @@ in
   };
   
   i18n.inputMethod = {
-  type = "fcitx5";
-  enable = lib.mkIf (conftype != "S") true;
-  fcitx5.addons = with pkgs; [
-    fcitx5-mozc
-    fcitx5-gtk
+    type = "fcitx5";
+    enable = lib.mkIf (conftype != "S") true;
+    fcitx5.addons = with pkgs; [
+      fcitx5-mozc
+      fcitx5-gtk
     ];
   };
   services.xserver.desktopManager.runXdgAutostartIfNone = true;
